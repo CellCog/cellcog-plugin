@@ -91,7 +91,6 @@ cellcog-plugin/
 ├── .claude-plugin/plugin.json    # Claude Code manifest
 ├── .claude-plugin/marketplace.json  # Claude marketplace (Team / Enterprise)
 ├── .mcp.json                     # Remote MCP connector (https://cellcog.ai/mcp)
-├── assets/logo.png               # Plugin logo
 ├── skills/                       # 17 curated skills
 ├── rules/cellcog-routing.md      # Auto-routes tasks to CellCog
 ├── commands/cellcog-setup.md     # /cellcog-setup (install + auth)

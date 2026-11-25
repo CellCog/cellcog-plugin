@@ -2,6 +2,14 @@
 
 All notable changes to the CellCog plugin will be documented in this file.
 
+## [2.6.3] - 2026-11-25
+
+### The README no longer lists the logo file
+
+- The README's file tree no longer names the logo image. Nothing changes in how the plugin
+  works.
+- Manifest versions bumped to 2.6.3.
+
 ## [2.6.2] - 2026-11-06
 
 ### The plugin repo ships Markdown, JSON and images only
