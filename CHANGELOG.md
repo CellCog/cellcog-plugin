@@ -2,6 +2,17 @@
 
 All notable changes to the CellCog plugin will be documented in this file.
 
+## [2.6.4] - 2026-12-13
+
+### A chat is completed only once it has stopped, and the skills teach the Core tier first
+
+- The skills teach the tier that fits the job: Core is good enough for most jobs, coding
+  and video included, and Max is for the most difficult jobs only.
+- The audio and 3D skills are updated: the current default voices, sound effects from 0.5
+  seconds, and 3D examples that ask for a face count.
+- The README lists the fourteenth tool, cellcog_file_text.
+- Manifest versions bumped to 2.6.4.
+
 ## [2.6.3] - 2026-11-25
 
 ### The README no longer lists the logo file
