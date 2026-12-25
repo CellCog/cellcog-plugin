@@ -2,6 +2,19 @@
 
 All notable changes to the CellCog plugin will be documented in this file.
 
+## [2.6.5] - 2026-12-24
+
+### Your changes to a result file stay
+
+- The cellcog skill says how files travel: a file whose path only stands in a message is
+  uploaded too when it exists, and a result file you changed is left alone by later
+  messages (SDK 2.9.1).
+- The audio skill says that sound effects come as MP3 or WAV, as single sounds or as loops
+  that repeat with no audible seam.
+- No mode has a minimum credit balance: any chat starts with a balance above 0. The
+  cellcog and deep research skills say so.
+- Manifest versions bumped to 2.6.5.
+
 ## [2.6.4] - 2026-12-13
 
 ### A chat is completed only once it has stopped, and the skills teach the Core tier first
