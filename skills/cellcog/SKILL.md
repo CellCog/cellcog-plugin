@@ -224,25 +224,24 @@ result = client.create_chat(
     chat_mode="agent",                      # See Chat Modes & Tiers below
     chat_tier="core",                       # "flash" | "core" | "max" — omit for the default, "core"
     delivery="send_only",                   # fire-and-forget (see below); default blocks until done
-    enable_browse=True,                     # drive the user's REAL Chrome (Desktop + extension required)
-    browser_profile_id="Default",           # from client.get_browser_status()
     enable_tools=True,                      # the user's connected SaaS tools (Gmail, Notion, ...)
     tools_selection=["gmail", "notion"],    # toolkit slugs (omit for ALL); from client.list_toolkits()
 )
 ```
 
-### Enabling Browse & Tools
+### The User's Browser & Tools
 
 Discover what's available on the user's account, then enable at chat creation:
 
 ```python
-# Browse — discover Chrome profiles, enable with one
-status = client.get_browser_status()
-# status["available_profiles"]: [{"profileDir", "profileName", "hasExtension", "connected"}, ...]
+# The user's own browser: list their computers and browser profiles, then name one profile by its key
+profiles = [p["key"] for d in client.get_devices()["devices"] if d["connected"]
+            for p in d.get("browser_profiles") or [] if p["extension_installed"]]
+if not profiles:  # no connected computer has a profile with the CellCog extension
+    raise SystemExit("Ask the user to add the CellCog extension to a browser profile, then run this again.")
 result = client.create_chat(
     prompt="Open the analytics dashboard and screenshot this week's numbers",
-    enable_browse=True,
-    browser_profile_id=status["active_profile"]["profileDir"],
+    devices=[{"browser_profiles_on": [profiles[0]]}],   # e.g. ["chrome:Default"]
 )
 
 # Tools — discover connected toolkits, enable a selection (omit tools_selection for ALL)
@@ -254,9 +253,13 @@ result = client.create_chat(
 )
 ```
 
-Browse requires CellCog Desktop + the Chrome extension and auto-enables co-work
-server-side. If Browse isn't available, `create_chat` fails fast with a clear error
-before any credits are spent.
+`devices` takes one entry, and each key in it is optional: `folder` (where the agent starts) and
+`browser_profiles_on` (one profile key from `get_devices()`). `devices=[{}]` gives the agent the
+computer with neither. CellCog Desktop must be running and connected on that computer (check with
+`client.get_desktop_status()`), and a browser profile needs the CellCog extension. A profile that isn't
+available makes `create_chat` fail with a clear error before any credits are spent.
+
+The older arguments `enable_cowork`, `cowork_working_directory`, `enable_browse` and `browser_profile_id` still work. Do not combine them with `devices`.
 
 ---
 
@@ -320,8 +323,8 @@ Every CellCog chat runs at a (mode, tier) operating point: `chat_mode` picks the
 Any chat starts with a balance above 0; no mode has a minimum.
 
 **Picking a tier in agent mode:**
-- **Omit `chat_tier`** → the default, `"core"`, in every mode (co-work included): balanced speed and depth, right for most work.
-- **Core is good enough for most jobs**, especially a well-defined one: coding / co-work, video generation, data analysis, financial models and legal drafting included.
+- **Omit `chat_tier`** → the default, `"core"`, in every mode (work on the user's computer included): balanced speed and depth, right for most work.
+- **Core is good enough for most jobs**, especially a well-defined one: coding, work on the user's computer, video generation, data analysis, financial models and legal drafting included.
 - **Quick, simple assets** → `"flash"` (fastest, most economical).
 - **`"max"` only for the most difficult jobs**: an open problem whose angles are not thought through yet, where the extra depth is worth the extra credits. It is the costliest tier.
 - Quality disappointing? Improve the brief first: say what was wrong and what done looks like. Re-run on `"max"` only when the job itself is that hard.

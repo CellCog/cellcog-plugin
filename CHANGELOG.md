@@ -2,6 +2,16 @@
 
 All notable changes to the CellCog plugin will be documented in this file.
 
+## [2.6.6] - 2026-12-26
+
+### Devices in the core and coding skills, clips that loop
+
+- The cellcog skill teaches `devices`, the current way to connect a computer and its
+  browser profiles to a chat; the older arguments still work.
+- The video skill no longer says that only one face may stand in the first frame: several
+  people can talk in the same video.
+- Manifest versions bumped to 2.6.6.
+
 ## [2.6.5] - 2026-12-24
 
 ### Your changes to a result file stay
